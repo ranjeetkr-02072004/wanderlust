@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "Beachfront Villa Goa",
+    "location": "Anjuna Beach, Goa",
+    "price": 3000,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400",
+    "description": "Stunning sea view villa steps from Anjuna Beach",
+    "facilities": ["🏊 Private Pool", "🌊 Beach Access", "🚗 Free Parking", "🍳 Kitchen", "📶 WiFi"]
+  },
+  {
+    "id": 2,
+    "title": "Backwater Houseboat",
+    "location": "Alleppey, Kerala",
+    "price": 3000,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400",
+    "description": "Traditional Kerala houseboat on serene backwaters",
+    "facilities": ["🛥️ Boat Ride", "🍽️ Meals Included", "🎣 Fishing", "❄️ AC", "🛏️ 2 Bedrooms"]
+  },
+  {
+    "id": 3,
+    "title": "Beach Resort Andaman",
+    "location": "Havelock Island, Andaman",
+    "price": 3000,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400",
+    "description": "Luxury resort on pristine white sand beaches",
+    "facilities": ["🤿 Scuba Diving", "🏖️ Private Beach", "🍹 Bar", "🏋️ Gym", "🧖 Spa"]
+  },
+  {
+    "id": 4,
+    "title": "Coastal Cottage Konkan",
+    "location": "Tarkarli, Maharashtra",
+    "price": 3000,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400",
+    "description": "Peaceful cottage near crystal clear Konkan coast",
+    "facilities": ["🏄 Water Sports", "🐟 Fresh Seafood", "🌴 Garden", "🔥 Bonfire", "📶 WiFi"]
+  },
+  {
+    "id": 5,
+    "title": "Beach Shack Varkala",
+    "location": "Varkala Cliff, Kerala",
+    "price": 3000,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1520637736862-4d197d17c90a?w=400",
+    "description": "Clifftop shack with panoramic Arabian Sea views",
+    "facilities": ["🌅 Sunset View", "🧘 Yoga Classes", "☕ Cafe", "🚿 Hot Water", "🛏️ Sea View Room"]
+  },
+  {
+    "id": 6,
+    "title": "Seaside Heritage Home",
+    "location": "Pondicherry",
+    "price": 3000,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400",
+    "description": "French colonial charm near Promenade Beach",
+    "facilities": ["🏛️ Heritage Architecture", "🚲 Bicycle Rental", "🍷 Wine Collection", "📚 Library", "🌺 Courtyard"]
+  },
+  {
+    "id": 7,
+    "title": "Fisherman's Hut",
+    "location": "Puri, Odisha",
+    "price": 3000,
+    "rating": 4.3,
+    "image": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400",
+    "description": "Authentic coastal experience near Jagannath Temple",
+    "facilities": ["🎣 Fishing Experience", "🏛️ Temple Visit", "🦀 Fresh Crab", "🛶 Boat Ride", "🌊 Beach Walk"]
+  },
+  {
+    "id": 8,
+    "title": "Luxury Beach Resort",
+    "location": "Kovalam, Kerala",
+    "price": 3000,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400",
+    "description": "Premium resort overlooking crescent-shaped beaches",
+    "facilities": ["🏊 Infinity Pool", "🧖 Ayurvedic Spa", "🍽️ Multi-cuisine Restaurant", "🎾 Tennis Court", "🚁 Helipad"]
+  },
+  {
+    "id": 9,
+    "title": "Ganga Ghat Heritage Stay",
+    "location": "Varanasi, Uttar Pradesh",
+    "price": 3000,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1561361058-c24e01238a46?w=400",
+    "description": "Spiritual stay on the sacred banks of River Ganga with Ghat views",
+    "facilities": ["🛕 Temple Tours", "🪔 Ganga Aarti", "🚣 Boat Ride", "🍱 Sattvic Meals", "📶 WiFi"]
+  },
+  {
+    "id": 10,
+    "title": "Kedarnath Pilgrim Lodge",
+    "location": "Kedarnath, Uttarakhand",
+    "price": 3000,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=400",
+    "description": "Cozy mountain lodge near the sacred Kedarnath Temple in the Himalayas",
+    "facilities": ["🏔️ Mountain View", "🛕 Temple Access", "🔥 Bonfire", "🍲 Hot Meals", "🧘 Meditation"]
+  }
+]

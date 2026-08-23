@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Find Your Perfect Stay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🌍 Wanderlust</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#listings">Stays</a>
+                <a href="#services">Services</a>
+                <button class="emergency-btn" onclick="emergencyCall()">🚨 Emergency</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h2>Find Your Next Adventure</h2>
+                <p>Discover unique places to stay around the world</p>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Where do you want to go?">
+                    <input type="date" id="checkIn">
+                    <input type="date" id="checkOut">
+                    <select id="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4+ Guests</option>
+                    </select>
+                    <button onclick="searchListings()">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="listings" class="listings">
+            <h2>Popular Destinations</h2>
+            <div id="listingsGrid" class="listings-grid">
+                <!-- Listings will be loaded here -->
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Travel Services</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="showMedical()">
+                    <h3>🏥 Medical Services</h3>
+                    <p>24/7 medical assistance and nearby hospitals</p>
+                </div>
+                <div class="service-card" onclick="showBikeRental()">
+                    <h3>🏍️ Bike Rental</h3>
+                    <p>Royal Enfield Bullet and other bikes available</p>
+                </div>
+                <div class="service-card" onclick="emergencyCall()">
+                    <h3>🚨 Emergency Help</h3>
+                    <p>Instant emergency contact and assistance</p>
+                </div>
+            </div>
+
+            <h2 style="text-align:center;margin:3rem 0 2rem;">🛒 Online Shopping</h2>
+            <div class="services-grid">
+                <div class="service-card online-card" onclick="window.open('https://blinkit.com','_blank')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Blinkit-yellow-app-icon.svg" alt="Blinkit" class="online-logo">
+                    <h3>🟡 Blinkit</h3>
+                    <p>Groceries & essentials delivered in 10 minutes</p>
+                    <span class="online-tag">Open Blinkit →</span>
+                </div>
+                <div class="service-card online-card" onclick="window.open('https://www.flipkart.com','_blank')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/7/74/Flipkart_logo.svg" alt="Flipkart" class="online-logo">
+                    <h3>🔵 Flipkart</h3>
+                    <p>Electronics, fashion & more at best prices</p>
+                    <span class="online-tag">Open Flipkart →</span>
+                </div>
+                <div class="service-card online-card" onclick="window.open('https://www.amazon.in','_blank')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="online-logo">
+                    <h3>🟠 Amazon</h3>
+                    <p>Shop millions of products with fast delivery</p>
+                    <span class="online-tag">Open Amazon →</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Book Your Stay</h3>
+            <div id="bookingDetails"></div>
+            <form id="bookingForm">
+                <input type="hidden" id="listingId">
+                <label>Check-in Date:</label>
+                <input type="date" id="bookingCheckIn" required>
+                
+                <label>Check-out Date:</label>
+                <input type="date" id="bookingCheckOut" required>
+                
+                <label>Number of Guests:</label>
+                <select id="bookingGuests" required>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4+ Guests</option>
+                </select>
+                
+                <div id="totalAmount" class="total-amount"></div>
+                
+                <button type="submit">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-payment">&times;</span>
+            <h3>💳 Payment</h3>
+            <div id="paymentSummary"></div>
+            
+            <div class="payment-methods">
+                <h4>Choose Payment Method:</h4>
+                
+                <div class="payment-option" onclick="selectPayment('gpay')">
+                    <input type="radio" name="payment" value="gpay" id="gpay">
+                    <label for="gpay">📱 Google Pay</label>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('card')">
+                    <input type="radio" name="payment" value="card" id="card">
+                    <label for="card">💳 Credit/Debit Card</label>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('upi')">
+                    <input type="radio" name="payment" value="upi" id="upi">
+                    <label for="upi">🏦 UPI</label>
+                </div>
+            </div>
+            
+            <div id="paymentForm" class="payment-form" style="display:none;">
+                <div id="cardForm" style="display:none;">
+                    <input type="text" placeholder="Card Number" maxlength="16">
+                    <input type="text" placeholder="MM/YY" maxlength="5">
+                    <input type="text" placeholder="CVV" maxlength="3">
+                </div>
+                
+                <div id="upiForm" style="display:none;">
+                    <input type="text" placeholder="UPI ID (example@paytm)">
+                </div>
+            </div>
+            
+            <button id="payNowBtn" onclick="processPayment()" style="display:none;">Pay Now</button>
+        </div>
+    </div>
+
+    <!-- Medical Services Modal -->
+    <div id="medicalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-medical">&times;</span>
+            <h3>🏥 Medical Services</h3>
+            <div class="medical-services">
+                <div class="medical-item">
+                    <h4>🚑 Emergency Ambulance</h4>
+                    <p>Call: <a href="tel:108">108</a> (Free)</p>
+                </div>
+                <div class="medical-item">
+                    <h4>🏥 Nearby Hospitals</h4>
+                    <p>📍 Apollo Hospital - 2km</p>
+                    <p>📍 Max Healthcare - 3km</p>
+                    <p>📍 Fortis Hospital - 5km</p>
+                </div>
+                <div class="medical-item">
+                    <h4>💊 24/7 Pharmacy</h4>
+                    <p>📍 MedPlus - 500m</p>
+                    <p>📍 Apollo Pharmacy - 1km</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bike Rental Modal -->
+    <div id="bikeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-bike">&times;</span>
+            <h3>🏍️ Bike Rental</h3>
+            <div class="bike-rental">
+                <div class="bike-item">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300" alt="Royal Enfield Bullet 350" class="bike-image">
+                    <h4>🏍️ Royal Enfield Bullet 350</h4>
+                    <p class="bike-color">🎨 Fouji Color</p>
+                    <p>₹800/day • Available: 5 bikes</p>
+                    <button onclick="rentBike('Bullet 350', 800)">Rent Now</button>
+                </div>
+                <div class="bike-item">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=300" alt="Royal Enfield Classic 500" class="bike-image">
+                    <h4>🏍️ Royal Enfield Classic 500</h4>
+                    <p class="bike-color">🎨 Fuji Green Color</p>
+                    <p>₹1200/day • Available: 3 bikes</p>
+                    <button onclick="rentBike('Classic 500', 1200)">Rent Now</button>
+                </div>
+                <div class="bike-item">
+                    <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=300" alt="Royal Enfield Himalayan" class="bike-image">
+                    <h4>🏍️ Royal Enfield Himalayan</h4>
+                    <p class="bike-color">🎨 Fuji White Color</p>
+                    <p>₹1500/day • Available: 2 bikes</p>
+                    <button onclick="rentBike('Himalayan', 1500)">Rent Now</button>
+                </div>
+                <div class="bike-item">
+                    <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=300" alt="Honda Activa" class="bike-image">
+                    <h4>🛵 Honda Activa</h4>
+                    <p class="bike-color">🎨 Fuji Red Color</p>
+                    <p>₹400/day • Available: 10 bikes</p>
+                    <button onclick="rentBike('Activa', 400)">Rent Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://pay.google.com/gp/p/js/pay.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
