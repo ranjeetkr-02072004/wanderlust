@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(bodyParser.json());
@@ -58,6 +58,6 @@ app.post('/api/bookings', (req, res) => {
   res.json({ success: true, booking });
 });
 
-app.listen(PORT, () => {
-  console.log(`Wanderlust server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Wanderlust server running on port ${PORT}`);
 });
